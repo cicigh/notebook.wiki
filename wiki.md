@@ -18,7 +18,7 @@ https://lpd-ios.github.io/2017/07/11/GitHub-Wiki-Introduction/
 >>* [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
 >>* [API Reference](http://onevcat.github.io/Kingfisher/)
 
-## github语法：
+## github格式化语法：
 https://help.github.com/en/articles/about-writing-and-formatting-on-github
 >syntax：句法 
 >* 有问题可从查看本页面的help按钮，也可参考https://blog.csdn.net/qq_33373173/article/details/81811199
