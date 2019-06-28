@@ -1,8 +1,10 @@
-wiki简介：https://help.github.com/en/articles/about-wikis
+## wiki简介：
+https://help.github.com/en/articles/about-wikis
 >wiki只有在公共仓库才可以用
 >Wiki 是一种在网络上开放且可供多人协同创作的超文本系统。
 
-wiki页面管理：https://lpd-ios.github.io/2017/07/11/GitHub-Wiki-Introduction/
+## wiki页面管理：
+https://lpd-ios.github.io/2017/07/11/GitHub-Wiki-Introduction/
 >* Add a custom footer添加页脚————实际上就是一个普通的 Create new page 页面，不过标题需要设为 _Footer 并且不能修改
 >* 可以放置多个超链接在这里供读者在阅读完某一页后快速跳转到关键的章节或页面去,如：
 >>[Installation](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide) - [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet) - [FAQ](https://github.com/onevcat/Kingfisher/wiki/FAQ) - [API Reference](http://onevcat.github.io/Kingfisher/)
@@ -13,7 +15,8 @@ wiki页面管理：https://lpd-ios.github.io/2017/07/11/GitHub-Wiki-Introduction
 >>* [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
 >>* [API Reference](http://onevcat.github.io/Kingfisher/)
 
-github语法：https://help.github.com/en/articles/about-writing-and-formatting-on-github
+## github语法：
+https://help.github.com/en/articles/about-writing-and-formatting-on-github
 >syntax：句法 
 >* 有问题可从查看本页面的help按钮，也可参考https://blog.csdn.net/qq_33373173/article/details/81811199
 >* \# ## ###   一级、二级、三级标题  
