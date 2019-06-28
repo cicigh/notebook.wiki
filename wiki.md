@@ -3,6 +3,9 @@ https://help.github.com/en/articles/about-wikis
 >wiki只有在公共仓库才可以用
 >Wiki 是一种在网络上开放且可供多人协同创作的超文本系统。
 
+## wiki笔记例子
+https://github.com/pezy/blog/wiki
+
 ## wiki页面管理：
 https://lpd-ios.github.io/2017/07/11/GitHub-Wiki-Introduction/
 >* Add a custom footer添加页脚————实际上就是一个普通的 Create new page 页面，不过标题需要设为 _Footer 并且不能修改
