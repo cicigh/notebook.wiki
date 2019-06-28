@@ -1,1 +1,1 @@
- [wiki](https://github.com/cicigh/notebook/wiki/wiki)  
+ [wiki](https://github.com/cicigh/notebook/wiki)  
