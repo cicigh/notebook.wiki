@@ -22,10 +22,10 @@ class C:
 
 
 
-* 如果 c 是 C 的实例化
-* c.x 将触发 getter
-* c.x = value 将触发 setter 
-* del c.x 触发 deleter。
+> 如果 c 是 C 的实例化
+> c.x 将触发 getter
+> c.x = value 将触发 setter 
+> del c.x 触发 deleter。
 
 
 >>> c = C()
