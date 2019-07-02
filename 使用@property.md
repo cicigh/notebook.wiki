@@ -124,3 +124,106 @@ class Student(object):
 > **可以让调用者写出简短的代码，**    
 > **同时保证对参数进行必要的检查，**    
 > **这样，程序运行时就减少了出错的可能性。**    
+
+
+```
+class property(object):
+    """
+    property(fget=None, fset=None, fdel=None, doc=None) -> property attribute
+    
+    fget is a function to be used for getting an attribute value, and likewise
+    fset is a function for setting, and fdel a function for del'ing, an
+    attribute.  Typical use is to define a managed attribute x:
+    
+    class C(object):
+        def getx(self): return self._x
+        def setx(self, value): self._x = value
+        def delx(self): del self._x
+        x = property(getx, setx, delx, "I'm the 'x' property.")
+    
+    Decorators make defining new properties or modifying existing ones easy:
+    
+    class C(object):
+        @property
+        def x(self):
+            "I am the 'x' property."
+            return self._x
+        @x.setter
+        def x(self, value):
+            self._x = value
+        @x.deleter
+        def x(self):
+            del self._x
+    """
+    def deleter(self, *args, **kwargs): # real signature unknown
+        """ Descriptor to change the deleter on a property. """
+        pass
+
+    def getter(self, *args, **kwargs): # real signature unknown
+        """ Descriptor to change the getter on a property. """
+        pass
+
+    def setter(self, *args, **kwargs): # real signature unknown
+        """ Descriptor to change the setter on a property. """
+        pass
+
+    def __delete__(self, obj): # real signature unknown; restored from __doc__
+        """ descr.__delete__(obj) """
+        pass
+
+    def __getattribute__(self, name): # real signature unknown; restored from __doc__
+        """ x.__getattribute__('name') <==> x.name """
+        pass
+
+    def __get__(self, obj, type=None): # real signature unknown; restored from __doc__
+        """ descr.__get__(obj[, type]) -> value """
+        pass
+
+    def __init__(self, fget=None, fset=None, fdel=None, doc=None): # known special case of property.__init__
+        """
+        property(fget=None, fset=None, fdel=None, doc=None) -> property attribute
+        
+        fget is a function to be used for getting an attribute value, and likewise
+        fset is a function for setting, and fdel a function for del'ing, an
+        attribute.  Typical use is to define a managed attribute x:
+        
+        class C(object):
+            def getx(self): return self._x
+            def setx(self, value): self._x = value
+            def delx(self): del self._x
+            x = property(getx, setx, delx, "I'm the 'x' property.")
+        
+        Decorators make defining new properties or modifying existing ones easy:
+        
+        class C(object):
+            @property
+            def x(self):
+                "I am the 'x' property."
+                return self._x
+            @x.setter
+            def x(self, value):
+                self._x = value
+            @x.deleter
+            def x(self):
+                del self._x
+        
+        # (copied from class doc)
+        """
+        pass
+
+    @staticmethod # known case of __new__
+    def __new__(S, *more): # real signature unknown; restored from __doc__
+        """ T.__new__(S, ...) -> a new object with type S, a subtype of T """
+        pass
+
+    def __set__(self, obj, value): # real signature unknown; restored from __doc__
+        """ descr.__set__(obj, value) """
+        pass
+
+    fdel = property(lambda self: object(), lambda self, v: None, lambda self: None)  # default
+
+    fget = property(lambda self: object(), lambda self, v: None, lambda self: None)  # default
+
+    fset = property(lambda self: object(), lambda self, v: None, lambda self: None)  # default
+
+```
