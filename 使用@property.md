@@ -1,6 +1,50 @@
 
-参考：[使用@property](https://www.liaoxuefeng.com/wiki/1016959663602400/1017502538658208)
+参考：    
+[使用@property](https://www.liaoxuefeng.com/wiki/1016959663602400/1017502538658208)    
+[Python内置函数(51)——property](https://www.cnblogs.com/sesshoumaru/p/6053198.html)
 
+```
+class C:
+    def __init__(self):
+        self._x = '_x in C'
+
+    @property
+    def x(self):
+        return self._x
+
+    @x.setter
+    def x(self, value):
+        self._x = value
+
+    @x.deleter
+    def x(self):
+        del self._x
+
+
+
+* 如果 c 是 C 的实例化
+* c.x 将触发 getter
+* c.x = value 将触发 setter 
+* del c.x 触发 deleter。
+
+
+>>> c = C()
+>>> c.x # 调用 getx
+'_x in C'
+
+>>> c.x = 'x had changed' # 调用 setx
+>>> c.x # 调用 getx
+'x had changed'
+
+>>> del c.x  # 调用 delx
+>>> c.x # 调用 getx
+Traceback (most recent call last):
+  File "<pyshell#34>", line 1, in <module>
+    c.x
+  File "<pyshell#28>", line 6, in getx
+    return self._x
+AttributeError: 'C' object has no attribute '_x'
+```
 --------------------------------------------------------------------------------
 ### 直接把类的属性暴露出去（self.score，暴露属性）
 在绑定属性时，如果我们直接把属性暴露出去，  
@@ -126,6 +170,10 @@ class Student(object):
 > **这样，程序运行时就减少了出错的可能性。**    
 
 
+
+
+
+### Python __builtin__模块:python内建函数    
 ```
 class property(object):
     """
