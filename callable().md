@@ -15,25 +15,25 @@ callable() 函数用于**检查一个对象是否是可调用的**。
 ### 实例
 
 ```
->>>**callable(0)**
+>>>callable(0)
 False
 
->>>**callable("runoob")**
+>>>callable("runoob")
 False
  
->>> **def add(a, b):**
+>>> def add(a, b):
 ...     return a + b
->>> **callable(add) **            # 函数返回 True
+>>> callable(add)             # 函数返回 True
 True
 
->>> **class A: **                
+>>> class A:                
 ...     def method(self):
 ...             return 0
->>>**callable(A)**               # 类返回 True
+>>>callable(A)               # 类返回 True
 True
 
 >>> a = A()
->>> **callable(a) **              # 类实例没有实现 __call__, 返回 False
+>>> callable(a)              # 类实例没有实现 __call__, 返回 False
 False
 
 >>> class B:
@@ -42,6 +42,6 @@ False
 >>> callable(B)
 True
 >>> b = B()
->>> **callable(b) **              #类实例实现 __call__, 返回 True
+>>> callable(b)               #类实例实现 __call__, 返回 True
 True
 ```
