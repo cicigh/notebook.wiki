@@ -1,5 +1,6 @@
 ## sql查询逻辑执行顺序
-* [实例](https://www.jianshu.com/p/ba6c6ef064da)  【包含各中间过程形生成的临时表】
+* [SQL语句执行实例](https://www.jianshu.com/p/ba6c6ef064da)  【包含各中间过程形生成的临时表】
+* [SQL语句执行顺序逻辑查询步骤解析](https://www.douban.com/note/200222742/)
 ```
 SELECT 
     DISTINCT <select_list>
