@@ -12,3 +12,7 @@ group by month(create_dt)
 order by mon asc
 ```
 
+### left join
+* 参考：[left join](http://www.w3school.com.cn/sql/sql_join_left.asp)
+
+
