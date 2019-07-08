@@ -16,3 +16,6 @@ order by mon asc
 * 参考：[left join](http://www.w3school.com.cn/sql/sql_join_left.asp)
 
 
+### sql查询逻辑执行顺序
+
+
