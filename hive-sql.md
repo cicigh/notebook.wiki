@@ -321,7 +321,7 @@ AF040764  24, Submitted (31-DEC-1997) . 23, Unpublished
 * 分号：split(sub_type,’\073’) 
 `因为分号是sql的结束符，在hdfs中识别不了，因此需要分号的二进制\073来表示`
 
-### HDFS 
+### HDFS【Hadoop Distributed File System】
 **HDFS全称**hadoop分布式文件系统**，其最主要的作用是作为Hadoop生态中各系统的**存储服务**。     
 面对大规模的数据，HDFS 在设计上满足了以下目标：    
 * 高度容错性：HDFS可能由成百上千的服务器构成，任何一个组件都可能失效，因此错误检测和快速、自动的恢复时 HDFS 最核心的架构目标。    
