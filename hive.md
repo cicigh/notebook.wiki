@@ -42,10 +42,12 @@ b.。。
 from 表1 a
 left join 表2 b
 on (a.id=b.id);
-> 直接join，不加where限制
-> 左表一个id在右表中可能对应好几行数据（好几个月份的预测单量数据）
-> 结果集行数大于等于左表行数
+```
+> **直接join，不加where限制**    
+> 左表一个id在右表中可能对应好几行数据（好几个月份的预测单量数据）    
+> **结果集行数大于等于左表行数**    
 ==================================================================
+```
 select
 a.。。,
 b.。。
@@ -53,9 +55,11 @@ from 表1 a
 left join 表2 b
 on (a.id=b.id)
 where b.p_month in ('M08');
-> **先join，再where(右表数据限定在某一个月)**————**因为join后有where限制，结果集行数小于左表** 
-> 无null————（where b.p_month in ('M08')限制了b.p_month一定不是null）；
+```
+> **先join，再where(右表数据限定在某一个月)**————**因为join后有where限制，结果集行数小于左表**     
+> 无null————（where b.p_month in ('M08')限制了b.p_month一定不是null）；    
 ==================================================================
+```
 select
 a.。。,
 b.。。
@@ -63,9 +67,10 @@ from 表1 a
 left join 
 (select * from 表2 where p_month in ('M08')) b
 on (a.id=b.id);
-> 先where(右表数据限定在某一个月)，**再join**————**join后的新表行数等于左表**
-> 有null； 
 ```
+> 先where(右表数据限定在某一个月)，**再join**————**join后的新表行数等于左表**    
+> 有null；     
+
 
 
 ### group by & order by执行顺序
