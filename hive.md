@@ -204,7 +204,7 @@ Bush        George
 
 
 
-## sql代码效率注意点
+## 代码效率注意点
 ### join左右表选择
 * tableA join tableB， **从A表中拿出一条数据，到B表中进行扫描匹配**。
 * 所以**A的行数决定查询次数**，**B表的行数决定扫描范围**。
@@ -309,6 +309,14 @@ AB086827  2, Submitted (20-JUN-2002). 1, Unpublished
 AF040764  24, Submitted (31-DEC-1997) . 23, Unpublished        
 ``` 
     
+
+## hive基础功能
+### 查看hive建表语句
+**show create table** tablename;      
+### 查看hive表结构
+**describe**  tablename;      
+简写：**desc** tablename;    
+### 转义字符
 
                 
 
