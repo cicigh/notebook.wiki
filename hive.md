@@ -41,8 +41,7 @@ a.。。,
 b.。。
 from 表1 a
 left join 表2 b
-on (a.id=b.id)
-where b.p_month in ('M08');
+on (a.id=b.id);
 > 直接join，不加where限制
 > 左表一个id在右表中可能对应好几行数据（好几个月份的预测单量数据）
 > 结果集行数大于等于左表行数
