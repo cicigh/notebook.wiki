@@ -200,6 +200,10 @@ Carter      Thomas      44678
 Bush        George   
 ```
 
+
+
+
+
 ## sql代码效率注意点
 ### join左右表选择
 * tableA join tableB， **从A表中拿出一条数据，到B表中进行扫描匹配**。
@@ -211,4 +215,21 @@ Bush        George
 
 * 将数据量小的表放在join的左边，**尽量保证查询中表的大小从左到右是依次增加的**。
 
+### inner join多表连接
+* 两种写法都可以     
+**并列写法**
+```
+select a.*,b.*,c.*
+from a
+inner join b on (a.xx = b.xx)
+inner join c on (a.xx =c.xx);
+```
 
+**嵌套写法**
+```
+select tmp.id
+from (select a.id from a inner join b on a.id=b.id) tmp
+inner join c on tmp.id=c.id;
+```
+
+## 字符串连接
