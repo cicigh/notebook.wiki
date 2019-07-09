@@ -10,9 +10,3 @@
 ### 其他
  [wiki](https://github.com/cicigh/notebook/wiki/wiki) | [jupyter notebook](https://github.com/cicigh/notebook/wiki/jupyter-notebook)
 
-
-|   |   |   |
-|---|---|---|
-|   |   |   |
-|   |   |   |
-|   |   |   |
