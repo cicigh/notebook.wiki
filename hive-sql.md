@@ -376,7 +376,17 @@ select coalesce(a,b,c);
 参数说明：如果a==null,则选择b；如果b==null,则选择c；如果a!=null,则选择a；如果a b c 都为null ，则返回为null（没意义）。
 ```
 
-### length
-长度
-
+### 简单函数及语法
+length
+min
+max
+avg
+get_json_object(data, '$.order_id')
+dt = '${data_dt}'
+取匹配的第一条数据：row_number() over(partition by dt order by create_time desc) as rank....where t1.rank = 1;
+unix_timestamp(create_time)
+udf.get_geo_hash(supplier_lng, supplier_lat, 6) AS supplier_geohash
+pmod(datediff(to_date(create_time), '1920-01-01')-3, 7) AS week
+       hour(create_time) AS hour,
+       floor(minute(create_time)/15) AS quarter
 
