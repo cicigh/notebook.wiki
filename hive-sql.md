@@ -392,6 +392,7 @@ hour(create_time) AS hour,
 floor(minute(create_time)/15) AS quarter
 floor((unix_timestamp(cancel_time) - unix_timestamp(create_time))/60)+1 AS wait_min
 AND TYPE IN ('type1','type2') 
+ORDER BY RAND()：随机排序，也可用于从一次查询中随机返回一条数据
 ```
 类别均衡sql：
 ```
