@@ -200,9 +200,11 @@ Carter      Thomas      44678
 Bush        George   
 ```
 
-
-
-
+### full join
+**只要其中某个表存在匹配，FULL JOIN 关键字就会返回行**。      
+注释：在某些数据库中， **FULL JOIN 称为 FULL OUTER JOIN**     
+FULL JOIN 关键字会**从左表 (Persons) 和右表 (Orders) 那里返回所有的行**。     
+如果 "Persons" 中的行在表 "Orders" 中没有匹配，或者如果 "Orders" 中的行在表 "Persons" 中没有匹配，这些行同样会列出。     
 
 ## 代码效率注意点
 ### join左右表选择
@@ -329,10 +331,52 @@ AF040764  24, Submitted (31-DEC-1997) . 23, Unpublished
 * 支持流式读取数据：HDFS 的设计更多的考虑到了数据批处理，而不是用户交互处理，比之数据访问延迟的问题，更关键的是数据访问的高吞吐量。    
 * 简单的一致性模型：“一次写入多次读取”的文件访问模型简化了数据一致性的问题，并且是高吞吐量称为可能。    
 * 移动计算而非移动数据：一个应用的请求，离它操作的数据越近就越高效，HDFS 提供了将它们自己移动到数据附近的接口。    
-* 异构软硬件平台间的可移植性：平台的可移植性，方便用户也方便 HDFS 作为大规模数据应用平台的推广。           
+* 异构软硬件平台间的可移植性：平台的可移植性，方便用户也方便 HDFS 作为大规模数据应用平台的推广。    
 
-### hive数据类型
-* 原始类型：包括数值型，Boolean，字符串，时间戳。
-* 复杂类型：包括数组array，map，struct
 
-                        
+### DATE_ADD()：向日期添加指定的时间间隔。     
+`DATE_ADD(date,INTERVAL expr type)`         
+```
+select '2019-06-20' as predict_date,
+date_add('2019-06-20',50) as fact_date,
+year(date_add('2019-06-20',50)) as fact_year,
+month(date_add('2019-06-20',50)) as fact_month
+from bi_dim.dim_city;
+```
+
+### DATE_SUB()
+函数从日期减去指定的时间间隔      
+`DATE_SUB(date,INTERVAL expr type)`     
+
+### substring
+```
+int(substring(industry_id, 9, (length(industry_id)-8))) as industry_class_id,
+int(substring('201906194', 9, (length('201906194')-8))) as industry_class_id,————4
+int(substring('2019061912', 9, (length('2019061912')-8))) as industry_class_id2————12
+substring(shop_create_time, 1, 10) 
+```
+
+### coalesce
+将返回传入的参数中第一个非null的值     
+```
+SELECT COALESCE(NULL, NULL, 1); 
+-- Return 1 
+
+SELECT COALESCE(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1); 
+-- Return 1 
+
+如果传入的参数所有都是null，则返回null，比如 
+SELECT COALESCE(NULL, NULL, NULL, NULL); 
+-- Return NULL 
+
+这个参数使用的场合为：假如某个字段默认是null，你想其返回的不是null，而是比如0或其他值，可以使用这个函数 
+SELECT COALESCE(field_name,0) as value from table;
+
+select coalesce(a,b,c);
+参数说明：如果a==null,则选择b；如果b==null,则选择c；如果a!=null,则选择a；如果a b c 都为null ，则返回为null（没意义）。
+```
+
+### length
+长度
+
+
