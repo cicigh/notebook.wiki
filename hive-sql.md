@@ -377,6 +377,7 @@ select coalesce(a,b,c);
 ```
 
 ### 简单函数及语法
+```
 length
 min
 max
@@ -387,6 +388,15 @@ dt = '${data_dt}'
 unix_timestamp(create_time)
 udf.get_geo_hash(supplier_lng, supplier_lat, 6) AS supplier_geohash
 pmod(datediff(to_date(create_time), '1920-01-01')-3, 7) AS week
-       hour(create_time) AS hour,
-       floor(minute(create_time)/15) AS quarter
-
+hour(create_time) AS hour,
+floor(minute(create_time)/15) AS quarter
+floor((unix_timestamp(cancel_time) - unix_timestamp(create_time))/60)+1 AS wait_min
+AND TYPE IN ('type1','type2') 
+```
+类别均衡sql：
+```
+Create table 库1.表2 As
+select * from 库1.原始表1 where cancel_time_len<=600
+union all
+select * from 库1.原始表1 where cancel_time_len>600 limit 15000;
+```
