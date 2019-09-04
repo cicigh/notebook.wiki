@@ -205,7 +205,70 @@ Bush        George
 注释：在某些数据库中， **FULL JOIN 称为 FULL OUTER JOIN**     
 FULL JOIN 关键字会**从左表 (Persons) 和右表 (Orders) 那里返回所有的行**。     
 如果 "Persons" 中的行在表 "Orders" 中没有匹配，或者如果 "Orders" 中的行在表 "Persons" 中没有匹配，这些行同样会列出。     
+```
+select 
+t1.a,
+t1.b,
+t2.c
+from
+(select 
+1 as a,
+2 as b)t1
+full JOIN
+(select 
+2 as a,
+3 as c)t2
+on t1.a=t2.a;
+结果集：
+| a | b | c |
+|---|---|---|
+| 1 | 2 | - | 
+|---|---|---|
+| - | - | 3 | 
 
+
+select 
+t1.a as a1,
+t1.b,
+t2.a as a2,
+t2.c
+from
+(select 
+1 as a,
+2 as b)t1
+full JOIN
+(select 
+2 as a,
+3 as c)t2
+on t1.a=t2.a
+结果集：
+| a1 | b | a2 | c |
+|----|---|----|---|
+| 1  | 2 | -  | - |
+|----|---|----|---|
+| -  | - | 2  | 3 | 
+
+
+select 
+case when t1.a is not null then t1.a else t2.a end as a,
+t1.b,t2.c
+from
+(select 
+1 as a,
+2 as b)t1
+full JOIN
+(select 
+2 as a,
+3 as c)t2
+on t1.a=t2.a;
+结果集：
+| a | b | c |
+|---|---|---|
+| 1 | 2 | - | 
+|---|---|---|
+| 2 | - | 3 |
+
+```
 ## 代码效率注意点
 ### join左右表选择
 * tableA join tableB， **从A表中拿出一条数据，到B表中进行扫描匹配**。
